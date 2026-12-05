@@ -50,6 +50,6 @@ queue.init();
 scheduler.init();
 
 app.listen(config.port, '0.0.0.0', () => {
-  console.log(`\n  Gloaro is running → http://localhost:${config.port}`);
+  console.log(`\n  GLOARO BULK MSG is running → http://localhost:${config.port}`);
   console.log(`  Send mode: ${mode()}  ·  Login: ${config.adminEmail}\n`);
 });

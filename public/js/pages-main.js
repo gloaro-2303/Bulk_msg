@@ -11,43 +11,41 @@ window.pageLogin = function pageLogin() {
   $('#app').innerHTML = `
   <div class="min-h-screen grid lg:grid-cols-2">
     <section class="login-left hidden lg:flex flex-col justify-between p-12" aria-hidden="false">
-      <div class="aurora" style="position:absolute"><div class="orb violet"></div><div class="orb teal"></div></div>
-      <div class="relative flex items-center gap-3">${logoMark(44, true)}${wordmark('text-2xl')}</div>
+      <div></div>
       <div class="relative max-w-lg">
+        ${logoMark(96, { tile: true })}
+        <div class="mt-5 mb-6">${wordmark('text-3xl text-white')}</div>
         <h2 class="font-display text-5xl font-semibold leading-[1.1] tracking-tight">One click.<br><span class="grad-text">Every customer.</span></h2>
-        <p class="mt-5 text-lg" style="color:#B8BED0">Bulk WhatsApp campaigns that feel personal — built for Indian businesses that talk to customers at scale.</p>
-        <div class="mt-10 glass p-6 min-h-[150px]" style="background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)">
+        <p class="mt-5 text-lg" style="color:#E0F2FE">Bulk WhatsApp campaigns that feel personal — built for Indian businesses that talk to customers at scale.</p>
+        <div class="mt-10 login-prop p-6 min-h-[150px]">
           <div id="prop" class="prop flex gap-4">
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:var(--grad);color:#0A0B14"><i data-lucide="${props[0].icon}"></i></div>
-            <div><div class="font-semibold text-lg" id="propT">${props[0].title}</div><p class="mt-1 text-sm leading-relaxed" style="color:#B8BED0" id="propX">${props[0].text}</p></div>
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0" style="background:#fff;color:#0B3D91"><i data-lucide="${props[0].icon}"></i></div>
+            <div><div class="font-semibold text-lg" id="propT">${props[0].title}</div><p class="mt-1 text-sm leading-relaxed" style="color:#E0F2FE" id="propX">${props[0].text}</p></div>
           </div>
-          <div class="flex gap-2 mt-5" id="propDots">${props.map((_, i) => `<span class="h-1.5 rounded-full transition-all duration-300" style="width:${i ? 8 : 26}px;background:${i ? 'rgba(255,255,255,.25)' : 'var(--grad)'}"></span>`).join('')}</div>
+          <div class="flex gap-2 mt-5" id="propDots">${props.map((_, i) => `<span class="h-1.5 rounded-full transition-all duration-300" style="width:${i ? 8 : 26}px;background:${i ? 'rgba(255,255,255,.35)' : '#fff'}"></span>`).join('')}</div>
         </div>
       </div>
-      <div class="relative text-sm" style="color:#9AA1B6">Meta WhatsApp Cloud API · SMS coming in Phase 2</div>
+      <div class="relative text-sm" style="color:#DBEAFE">Meta WhatsApp Cloud API · SMS coming in Phase 2</div>
     </section>
     <section class="flex items-center justify-center p-6 relative">
       <form id="loginForm" class="glass w-full max-w-md p-8 sm:p-10 page-enter" novalidate>
-        <div class="flex items-center gap-3 lg:hidden mb-6">${logoMark(38, true)}${wordmark('text-2xl')}</div>
+        <div class="flex items-center gap-3 lg:hidden mb-6">${logoMark(44)}${wordmark('text-xl', true)}</div>
         <h1 class="text-2xl font-semibold">Welcome back</h1>
-        <p class="muted mt-1 text-sm">Sign in to your Gloaro workspace</p>
+        <p class="muted mt-1 text-sm">Sign in to your GLOARO BULK MSG workspace</p>
         <div class="mt-7 space-y-4">
-          <div><label class="label" for="em">Email</label><input id="em" class="input" type="email" autocomplete="username" value="admin@demo.com" required /></div>
+          <div><label class="label" for="em">Email</label><input id="em" class="input" type="email" autocomplete="username" placeholder="you@company.com" required /></div>
           <div><label class="label" for="pw">Password</label>
-            <div class="relative"><input id="pw" class="input pr-11" type="password" autocomplete="current-password" value="admin123" required />
+            <div class="relative"><input id="pw" class="input pr-11" type="password" autocomplete="current-password" placeholder="Enter your password" required />
             <button type="button" class="icon-btn absolute right-1 top-1/2 -translate-y-1/2" id="pwT" aria-label="Show password" style="width:32px;height:32px"><i data-lucide="eye"></i></button></div></div>
         </div>
         <p id="loginErr" class="text-sm mt-3 hidden" style="color:var(--c-failed)" role="alert"></p>
         <button class="btn btn-primary w-full mt-6 h-11 text-[15px]" id="loginBtn" data-busy="Signing in…"><span>Sign in</span><i data-lucide="arrow-right"></i></button>
-        <div class="mt-6 p-3 rounded-xl text-xs flex gap-2 items-start" style="background:var(--surface-2);border:1px solid var(--border)">
-          <i data-lucide="info" style="width:15px;height:15px;color:var(--c-sent);flex-shrink:0;margin-top:1px"></i>
-          <span class="muted">Demo credentials are prefilled: <b style="color:var(--text)">admin@demo.com</b> / <b style="color:var(--text)">admin123</b></span>
-        </div>
       </form>
     </section>
   </div>`;
   icons();
-  document.title = 'Sign in · Gloaro';
+  document.title = `Sign in · ${BRAND}`;
+  setTimeout(() => $('#em')?.focus(), 50);
   $('#pwT').onclick = () => { const p = $('#pw'); p.type = p.type === 'password' ? 'text' : 'password'; $('#pwT').innerHTML = `<i data-lucide="${p.type === 'password' ? 'eye' : 'eye-off'}"></i>`; icons(); };
   $('#loginForm').onsubmit = async (e) => {
     e.preventDefault();
@@ -74,7 +72,7 @@ window.pageLogin = function pageLogin() {
       i = (i + 1) % props.length;
       $('#propT').textContent = props[i].title; $('#propX').textContent = props[i].text;
       box.querySelector('div').innerHTML = `<i data-lucide="${props[i].icon}"></i>`; icons();
-      $$('#propDots span').forEach((d, j) => { d.style.width = j === i ? '26px' : '8px'; d.style.background = j === i ? 'var(--grad)' : 'rgba(255,255,255,.25)'; });
+      $$('#propDots span').forEach((d, j) => { d.style.width = j === i ? '26px' : '8px'; d.style.background = j === i ? '#fff' : 'rgba(255,255,255,.35)'; });
       box.classList.remove('hide');
     }, reduceMotion() ? 0 : 450);
   }, 4200);
@@ -114,12 +112,12 @@ route(/^#\/dashboard$/, 'dashboard', 'Dashboard', async (el) => {
   const s = d.stats;
   const daySent = d.series.map((x) => x.sent);
   const cards = [
-    { label: 'Total contacts', icon: 'users', val: s.contacts, spark: d.contactSeries, color: cssVar('--c-sent'), sub: `${fmtNum(s.optedOut)} opted out` },
-    { label: 'Campaigns', icon: 'megaphone', val: s.campaigns, spark: d.campaignSeries, color: '#8B6CFF', sub: 'all time' },
-    { label: 'Messages sent', icon: 'send', val: s.sent, spark: daySent, color: cssVar('--c-sent'), sub: `${fmtNum(daySent.reduce((a, b) => a + b, 0))} this week` },
-    { label: 'Delivery rate', icon: 'check-check', val: s.deliveryRate, pct: true, key: true, spark: d.series.map((x) => ratio(x.delivered, x.sent)), color: cssVar('--c-delivered'), sub: `${fmtNum(s.delivered)} delivered` },
-    { label: 'Read rate', icon: 'eye', val: s.readRate, pct: true, key: true, spark: d.series.map((x) => ratio(x.read, x.delivered)), color: cssVar('--c-read'), sub: `${fmtNum(s.read)} read` },
-    { label: 'Failed', icon: 'circle-alert', val: s.failed, spark: d.series.map((x) => x.failed), color: cssVar('--c-failed'), sub: fmtPct(ratio(s.failed, s.sent)) + ' of sent' },
+    { label: 'Total contacts', icon: 'users', val: s.contacts, spark: d.contactSeries, color: 'var(--chart-delivered)', sub: `${fmtNum(s.optedOut)} opted out` },
+    { label: 'Campaigns', icon: 'megaphone', val: s.campaigns, spark: d.campaignSeries, color: 'var(--spark-sent)', sub: 'all time' },
+    { label: 'Messages sent', icon: 'send', val: s.sent, spark: daySent, color: 'var(--spark-sent)', sub: `${fmtNum(daySent.reduce((a, b) => a + b, 0))} this week` },
+    { label: 'Delivery rate', icon: 'check-check', val: s.deliveryRate, pct: true, key: true, spark: d.series.map((x) => ratio(x.delivered, x.sent)), color: 'var(--chart-delivered)', sub: `${fmtNum(s.delivered)} delivered` },
+    { label: 'Read rate', icon: 'eye', val: s.readRate, pct: true, key: true, spark: d.series.map((x) => ratio(x.read, x.delivered)), color: 'var(--spark-read)', sub: `${fmtNum(s.read)} read` },
+    { label: 'Failed', icon: 'circle-alert', val: s.failed, spark: d.series.map((x) => x.failed), color: 'var(--chart-failed)', sub: fmtPct(ratio(s.failed, s.sent)) + ' of sent' },
   ];
   $('#stats').innerHTML = cards.map((c, i) => `
     <div class="glass stat fade-in" style="animation-delay:${i * 40}ms">
@@ -131,14 +129,15 @@ route(/^#\/dashboard$/, 'dashboard', 'Dashboard', async (el) => {
   icons();
   cards.forEach((c, i) => countUp($(`[data-count="${i}"]`, el), c.val, { from: 0, fmt: c.pct ? (v) => fmtPct(v) : fmtNum, dur: 1100 }));
 
-  // Funnel
+  // Funnel — deep blue → sky blue (white text on the dark steps, navy text on the light ones: all ≥ 4.5:1)
+  const FUNNEL = [{ bg: '#0B3D91', fg: '#FFFFFF' }, { bg: '#1565C0', fg: '#FFFFFF' }, { bg: '#1E88E5', fg: '#0F172A' }, { bg: '#38BDF8', fg: '#0F172A' }];
   const top = d.funnel[0].value || 1;
   $('#funnel').innerHTML = d.funnel.map((f, i) => {
     const p = ratio(f.value, top);
     const w = Math.max(38, 100 - i * 18);
     const prev = i ? d.funnel[i - 1].value : null;
     return `<div>
-      <div class="funnel-bar" style="width:${reduceMotion() ? w : 30}%;opacity:${1 - i * 0.12}" data-w="${w}"><span>${f.label}</span><span class="num">${fmtNum(f.value)}</span></div>
+      <div class="funnel-bar" style="width:${reduceMotion() ? w : 30}%;--fb:${FUNNEL[i].bg};--fbt:${FUNNEL[i].fg}" data-w="${w}"><span>${f.label}</span><span class="num opacity-90">${fmtNum(f.value)}</span></div>
       <div class="text-center text-xs faint mt-1 tnum">${i === 0 ? '100% of sent' : `${fmtPct(p)} of sent · ${fmtPct(ratio(f.value, prev))} step`}</div></div>`;
   }).join('');
   requestAnimationFrame(() => setTimeout(() => $$('#funnel .funnel-bar').forEach((b) => (b.style.width = b.dataset.w + '%')), 60));
@@ -161,11 +160,11 @@ function drawChart(series) {
   $('#chartSk')?.remove();
   chart7 && chart7.destroy();
   const ctx = cv.getContext('2d');
-  const cols = { sent: cssVar('--c-sent'), delivered: cssVar('--c-delivered'), read: cssVar('--c-read') };
-  const grad = (c) => { const g = ctx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, c + '55'); g.addColorStop(1, c + '00'); return g; };
+  const cols = { sent: cssVar('--chart-sent'), delivered: cssVar('--chart-delivered'), read: cssVar('--chart-read') };
+  const fill = (() => { const g = ctx.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, cssVar('--chart-fill')); g.addColorStop(1, 'rgba(56,189,248,0)'); return g; })();
   const labels = series.map((x) => parseDate(x.date + ' 12:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric' }));
-  const ds = (key, label) => ({ label, data: series.map((x) => x[key]), borderColor: cols[key], backgroundColor: grad(cols[key]), fill: true, cubicInterpolationMode: 'monotone', tension: 0.4, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, pointBackgroundColor: cols[key] });
-  const glow = { id: 'glow', beforeDatasetDraw(c, a) { const x = c.ctx; x.save(); x.shadowColor = a.meta.dataset.options.borderColor; x.shadowBlur = 14; }, afterDatasetDraw(c) { c.ctx.restore(); } };
+  const ds = (key, label) => ({ label, data: series.map((x) => x[key]), borderColor: cols[key], backgroundColor: key === 'sent' ? fill : 'transparent', fill: key === 'sent', cubicInterpolationMode: 'monotone', tension: 0.4, borderWidth: 2.5, pointRadius: 0, pointHoverRadius: 5, pointBackgroundColor: cols[key] });
+  const glow = { id: 'glow', beforeDatasetDraw(c, a) { const x = c.ctx; x.save(); x.shadowColor = 'rgba(30,136,229,.25)'; x.shadowBlur = 8; }, afterDatasetDraw(c) { c.ctx.restore(); } };
   chart7 = new Chart(cv, {
     type: 'line',
     data: { labels, datasets: [ds('sent', 'Sent'), ds('delivered', 'Delivered'), ds('read', 'Read')] },
@@ -181,7 +180,7 @@ function drawChart(series) {
       },
     },
   });
-  $('#legend').innerHTML = Object.entries({ Sent: cols.sent, Delivered: cols.delivered, Read: cols.read }).map(([k, c]) => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${c};box-shadow:0 0 8px ${c}"></span>${k}</span>`).join('');
+  $('#legend').innerHTML = Object.entries({ Sent: cols.sent, Delivered: cols.delivered, Read: cols.read }).map(([k, c]) => `<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background:${c}"></span>${k}</span>`).join('');
   onLeave(() => { chart7 && chart7.destroy(); chart7 = null; });
 }
 
@@ -194,7 +193,7 @@ function campaignTable(rows, compact = false) {
         <td><a href="#/campaigns/${c.id}" class="font-medium hover:underline">${esc(c.name)}</a><div class="text-xs faint mt-0.5">${esc(c.template_name || '—')} · ${esc(c.list_name || '—')}</div></td>
         <td>${statusChip(c.status)}</td>
         <td class="text-right tnum">${fmtNum(c.total)}</td>
-        <td><div class="flex items-center gap-2"><div class="h-1.5 flex-1 rounded-full overflow-hidden" style="background:var(--surface-3);min-width:60px"><div class="h-full rounded-full" style="width:${dr * 100}%;background:var(--grad)"></div></div><span class="text-xs tnum muted w-10 text-right">${fmtPct(dr, 0)}</span></div></td>
+        <td><div class="flex items-center gap-2"><div class="h-1.5 flex-1 rounded-full overflow-hidden" style="background:var(--surface-3);min-width:60px"><div class="h-full rounded-full" style="width:${dr * 100}%;background:var(--grad-line)"></div></div><span class="text-xs tnum muted w-10 text-right">${fmtPct(dr, 0)}</span></div></td>
         <td class="text-right tnum">${fmtPct(ratio(c.read_count, c.delivered_count), 0)}</td>
         ${compact ? '' : `<td class="text-right tnum" style="color:${c.failed_count ? 'var(--c-failed)' : 'inherit'}">${fmtNum(c.failed_count)}</td>`}
         <td class="text-sm muted whitespace-nowrap">${c.status === 'scheduled' ? `<span title="Scheduled">${fmtDateTime(c.scheduled_at)}</span>` : fmtDate(c.created_at)}</td></tr>`;
@@ -215,7 +214,7 @@ route(/^#\/campaigns$/, 'campaigns', 'Campaigns', async (el) => {
   const rows = await api('/api/campaigns');
   if (!el.isConnected) return;
   $('#list').innerHTML = rows.length ? `<div class="p-2">${campaignTable(rows)}</div>`
-    : emptyState({ title: 'No campaigns yet', text: 'Pick a contact list and an approved template — Gloaro does the rest.', cta: '<a href="#/campaigns/new" class="btn btn-primary"><i data-lucide="send"></i>Create your first campaign</a>' });
+    : emptyState({ title: 'No campaigns yet', text: 'Pick a contact list and an approved template — GLOARO BULK MSG does the rest.', cta: '<a href="#/campaigns/new" class="btn btn-primary"><i data-lucide="send"></i>Create your first campaign</a>' });
   icons();
 });
 
@@ -228,7 +227,7 @@ route(/^#\/campaigns\/(\d+)$/, 'campaigns', 'Campaign', async (el, id) => {
   }
   if (!el.isConnected) return;
   $('#pageTitle').textContent = c.name;
-  document.title = `${c.name} · Gloaro`;
+  document.title = `${c.name} · ${BRAND}`;
   const R = 96, CIRC = 2 * Math.PI * R, R2 = 80, CIRC2 = 2 * Math.PI * R2;
   let status = c.status, stats = c.stats, celebrated = c.status === 'completed';
   let filter = '', page = 1;
@@ -252,11 +251,11 @@ route(/^#\/campaigns\/(\d+)$/, 'campaigns', 'Campaign', async (el, id) => {
       <div class="glass p-6 lg:col-span-2 flex flex-col items-center min-w-0">
         <div class="ring-wrap" role="img" aria-label="Campaign progress">
           <svg width="220" height="220" viewBox="0 0 220 220">
-            <defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B6CFF"/><stop offset="1" stop-color="#22D3A6"/></linearGradient></defs>
+            <defs><linearGradient id="ringG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
             <circle cx="110" cy="110" r="${R}" fill="none" stroke="var(--surface-3)" stroke-width="14"/>
             <circle class="ring-fg" id="ringFg" cx="110" cy="110" r="${R}" fill="none" stroke="url(#ringG)" stroke-width="14" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC}"/>
             <circle cx="110" cy="110" r="${R2}" fill="none" stroke="var(--surface-2)" stroke-width="5"/>
-            <circle class="ring-fg" id="ringIn" cx="110" cy="110" r="${R2}" fill="none" stroke="var(--c-read)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${CIRC2}" stroke-dashoffset="${CIRC2}" style="filter:none"/>
+            <circle class="ring-fg" id="ringIn" cx="110" cy="110" r="${R2}" fill="none" stroke="var(--chart-delivered)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${CIRC2}" stroke-dashoffset="${CIRC2}" style="filter:none"/>
           </svg>
           <div class="absolute inset-0 flex flex-col items-center justify-center">
             <div class="num text-5xl font-semibold grad-text" id="ringPct">0%</div>
@@ -264,7 +263,7 @@ route(/^#\/campaigns\/(\d+)$/, 'campaigns', 'Campaign', async (el, id) => {
           </div>
         </div>
         <div class="text-sm muted mt-3 tnum" id="ringSub"></div>
-        <div class="flex gap-4 text-xs faint mt-1"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:var(--grad)"></span>Processed</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:var(--c-read)"></span>Read</span></div>
+        <div class="flex gap-4 text-xs faint mt-1"><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:var(--grad-line)"></span>Processed</span><span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full" style="background:var(--chart-delivered)"></span>Read</span></div>
         <div class="grid grid-cols-2 gap-3 w-full mt-5" id="counters">
           ${[['sent', 'Sent', 'send'], ['delivered', 'Delivered', 'check-check'], ['read', 'Read', 'eye'], ['failed', 'Failed', 'circle-alert']].map(([k, l, ic]) => `
             <div class="rounded-xl p-3 c-${k}" style="background:color-mix(in srgb, var(--c) 9%, transparent);border:1px solid color-mix(in srgb, var(--c) 22%, transparent)">
@@ -419,7 +418,7 @@ route(/^#\/campaigns\/(\d+)$/, 'campaigns', 'Campaign', async (el, id) => {
       celebrated = true;
       setTimeout(() => {
         if (!reduceMotion() && window.confetti && el.isConnected) {
-          confetti({ particleCount: 120, spread: 75, origin: { y: 0.35 }, colors: ['#8B6CFF', '#22D3A6', '#A78BFA', '#60A5FA', '#ffffff'], disableForReducedMotion: true });
+          confetti({ particleCount: 120, spread: 75, origin: { y: 0.35 }, colors: ['#0B3D91', '#1E88E5', '#38BDF8', '#7DD3FC', '#ffffff'], disableForReducedMotion: true });
         }
         toast('Campaign complete — all messages processed');
       }, 200);
@@ -486,8 +485,8 @@ route(/^#\/campaigns\/new$/, 'campaigns', 'New campaign', async (el) => {
   };
   const phone = () => `<div class="phone mx-auto" aria-label="WhatsApp message preview"><div class="notch"></div><div class="screen">
       <div class="wa-status"><span>${new Date().toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', hour12: false })}</span><span class="flex gap-1 items-center">5G · 92%</span></div>
-      <div class="wa-head"><i data-lucide="arrow-left" style="width:18px"></i><div class="av">${logoMark(20)}</div>
-        <div class="flex-1 min-w-0"><div class="text-[13px] font-semibold flex items-center gap-1 truncate">${esc(settings.business_name || state.business)} <i data-lucide="badge-check" style="width:13px;height:13px;color:#fff;fill:#25D366"></i></div><div class="text-[10.5px] opacity-80">Business account</div></div>
+      <div class="wa-head"><i data-lucide="arrow-left" style="width:18px"></i><div class="av" style="background:#fff;overflow:hidden">${logoMark(30, { tile: true })}</div>
+        <div class="flex-1 min-w-0"><div class="text-[13px] font-semibold flex items-center gap-1 truncate">${esc(settings.business_name || state.business)} <i data-lucide="badge-check" style="width:13px;height:13px;color:#0B3D91;fill:#7DD3FC"></i></div><div class="text-[10.5px] opacity-80">Business account</div></div>
         <i data-lucide="phone" style="width:16px"></i><i data-lucide="more-vertical" style="width:16px"></i></div>
       <div class="wa-chat" id="waChat">${bubbleHtml()}</div>
       <div class="wa-input"><div class="box">Message</div><div class="mic"><i data-lucide="mic" style="width:16px"></i></div></div>
@@ -500,7 +499,7 @@ route(/^#\/campaigns\/new$/, 'campaigns', 'New campaign', async (el) => {
       <h3 class="text-lg font-semibold mt-8">Choose a channel</h3>
       <div class="grid sm:grid-cols-2 gap-4 mt-4 max-w-3xl">
         <button class="channel active" type="button" aria-pressed="true">
-          <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:#25D366;color:#fff"><i data-lucide="message-circle"></i></div>
+          <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-xl flex items-center justify-center" style="background:#1565C0;color:#fff"><i data-lucide="message-circle"></i></div>
             <div><div class="font-semibold">WhatsApp</div><div class="text-xs muted">Meta Cloud API · template messages</div></div>
             <i data-lucide="circle-check" class="ml-auto" style="color:var(--c-delivered)"></i></div>
           <p class="text-sm muted mt-3">Rich, verified business messages with delivery and read receipts.</p></button>

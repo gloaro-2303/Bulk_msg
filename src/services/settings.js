@@ -6,7 +6,7 @@ const DEFAULTS = {
   rate_per_second: () => String(config.sendRatePerSecond),
   cost_per_message: () => '0.78',
   currency: () => 'INR',
-  business_name: () => 'Gloaro Demo Store',
+  business_name: () => 'GLOARO BULK MSG Demo Store',
 };
 
 function get(key) {

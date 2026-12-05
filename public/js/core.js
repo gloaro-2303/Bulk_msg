@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   Gloaro — core: helpers, API, toasts, modals, shell, router,
+   GLOARO BULK MSG — core: helpers, API, toasts, modals, shell, router,
    command palette. Pages live in pages-*.js.
    ============================================================ */
 
@@ -12,7 +12,7 @@ const icons = () => { if (window.lucide) window.lucide.createIcons({ icons: wind
 const debounce = (fn, ms = 250) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
 const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
-const state = { user: null, mode: 'mock', business: 'Gloaro Demo Store' };
+const state = { user: null, mode: 'mock', business: 'GLOARO BULK MSG Demo Store' };
 
 /* ---------- formatting ---------- */
 const nf = new Intl.NumberFormat('en-IN');
@@ -35,27 +35,21 @@ function timeAgo(s) {
 }
 const fmtPhone = (d) => { d = String(d || ''); return d.startsWith('91') && d.length === 12 ? `+91 ${d.slice(2, 7)} ${d.slice(7)}` : d ? '+' + d : ''; };
 const initials = (name, fallback = '#') => { const p = String(name || '').trim().split(/\s+/).filter(Boolean); return p.length ? (p[0][0] + (p[1] ? p[1][0] : '')).toUpperCase() : fallback; };
-const AV_COLORS = ['#6D4AFF', '#0E7C66', '#2563EB', '#B45309', '#BE185D', '#7C3AED', '#0F766E', '#4338CA', '#9D174D', '#1D4ED8'];
+// Avatar fills: blues only, all ≥ 4.5:1 against white initials.
+const AV_COLORS = ['#0B3D91', '#1565C0', '#1D4ED8', '#0369A1', '#1E40AF', '#075985', '#0C4A6E', '#1E3A8A'];
 const avatarColor = (s) => { let h = 0; for (const c of String(s || '')) h = (h * 31 + c.charCodeAt(0)) >>> 0; return AV_COLORS[h % AV_COLORS.length]; };
 const avatar = (name, seed, size = 34) => `<div class="avatar" style="width:${size}px;height:${size}px;background:${avatarColor(seed || name)}" aria-hidden="true">${esc(initials(name))}</div>`;
 const statusChip = (s, label) => `<span class="chip c-${esc(String(s).toLowerCase())}" data-status="${esc(s)}"><span class="dot"></span>${esc(label || (s === 'sending' ? 'sending' : s))}</span>`;
 const highlightVars = (text) => esc(text).replace(/\{\{\s*(\d+)\s*\}\}/g, '<span class="var-chip">{{$1}}</span>');
 
 /* ---------- logo ---------- */
-function logoMark(size = 36, spin = false) {
-  const id = 'lg' + Math.random().toString(36).slice(2, 7);
-  return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" class="logo-glow" aria-hidden="true">
-    <defs>
-      <linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B6CFF"/><stop offset="1" stop-color="#22D3A6"/></linearGradient>
-      <radialGradient id="${id}b" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".35" stop-color="#B9A6FF"/><stop offset="1" stop-color="#22D3A6" stop-opacity=".9"/></radialGradient>
-    </defs>
-    <g class="${spin ? 'logo-spin' : ''}">
-      <circle cx="24" cy="24" r="17" fill="none" stroke="url(#${id}a)" stroke-width="5" stroke-linecap="round" stroke-dasharray="88 19"/>
-    </g>
-    <circle cx="24" cy="24" r="7.5" fill="url(#${id}b)"/>
-  </svg>`;
+const BRAND = 'GLOARO BULK MSG';
+// Dark theme uses the white tile, light theme the transparent mark. tile:true forces the tile (always-dark surfaces).
+function logoMark(size = 36, { tile = true } = {}) {
+  if (tile) return `<img src="/logo-tile.png" width="${size}" height="${size}" alt="" class="brand-tile" style="width:${size}px;height:${size}px" />`;
+  return `<span class="brand-logo" style="width:${size}px;height:${size}px" aria-hidden="true"><img src="/logo-tile.png" alt="" class="logo-dark" /><img src="/logo.png" alt="" class="logo-light" /></span>`;
 }
-const wordmark = (cls = '') => `<span class="font-display font-semibold tracking-tight ${cls}">Gloaro</span>`;
+const wordmark = (cls = '', twoLine = false) => `<span class="brand-word ${cls}">GLOARO${twoLine ? '<br>' : ' '}<span class="accent">BULK MSG</span></span>`;
 
 /* ---------- API ---------- */
 async function api(path, opts = {}) {
@@ -63,7 +57,7 @@ async function api(path, opts = {}) {
   if (opts.form) o.body = opts.form;
   else if (opts.body !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(opts.body); }
   let res;
-  try { res = await fetch(path, o); } catch { throw new Error('Cannot reach the Gloaro server — is it running?'); }
+  try { res = await fetch(path, o); } catch { throw new Error('Cannot reach the GLOARO BULK MSG server — is it running?'); }
   let data = null;
   if ((res.headers.get('content-type') || '').includes('json')) data = await res.json().catch(() => null);
   if (res.status === 401 && !path.startsWith('/api/auth/login')) {
@@ -163,9 +157,9 @@ function sparkline(values, color, w = 120, h = 30) {
   const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
   const id = 'sp' + Math.random().toString(36).slice(2, 8);
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" class="w-full" style="height:${h}px" aria-hidden="true">
-    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${color}" stop-opacity=".35"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></linearGradient></defs>
+    <defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${color};stop-opacity:.3"/><stop offset="1" style="stop-color:${color};stop-opacity:0"/></linearGradient></defs>
     <path d="${d} L${w} ${h} L0 ${h} Z" fill="url(#${id})"/>
-    <path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+    <path d="${d}" fill="none" style="stroke:${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
   </svg>`;
 }
 function skeletonRows(n = 5, h = 18) {
@@ -173,13 +167,13 @@ function skeletonRows(n = 5, h = 18) {
 }
 function emptyState({ icon = 'inbox', title, text, cta = '', art = 'default' }) {
   const arts = {
-    default: `<svg width="132" height="96" viewBox="0 0 132 96" fill="none" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B6CFF"/><stop offset="1" stop-color="#22D3A6"/></linearGradient></defs>
+    default: `<svg width="132" height="96" viewBox="0 0 132 96" fill="none" aria-hidden="true"><defs><linearGradient id="eg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
       <rect x="18" y="14" width="96" height="68" rx="14" fill="var(--surface-2)" stroke="var(--border-strong)"/><rect x="30" y="30" width="48" height="8" rx="4" fill="url(#eg)" opacity=".8"/><rect x="30" y="46" width="72" height="6" rx="3" fill="var(--surface-3)"/><rect x="30" y="58" width="56" height="6" rx="3" fill="var(--surface-3)"/>
-      <circle cx="106" cy="20" r="12" fill="url(#eg)" opacity=".9"/><path d="M101 20h10M106 15v10" stroke="#0A0B14" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-    chat: `<svg width="132" height="96" viewBox="0 0 132 96" fill="none" aria-hidden="true"><defs><linearGradient id="eg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B6CFF"/><stop offset="1" stop-color="#22D3A6"/></linearGradient></defs>
+      <circle cx="106" cy="20" r="12" fill="url(#eg)" opacity=".9"/><path d="M101 20h10M106 15v10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+    chat: `<svg width="132" height="96" viewBox="0 0 132 96" fill="none" aria-hidden="true"><defs><linearGradient id="eg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
       <rect x="14" y="18" width="70" height="40" rx="12" fill="var(--surface-2)" stroke="var(--border-strong)"/><rect x="24" y="30" width="44" height="6" rx="3" fill="var(--surface-3)"/><rect x="24" y="41" width="30" height="6" rx="3" fill="var(--surface-3)"/>
       <rect x="50" y="46" width="68" height="34" rx="12" fill="url(#eg2)" opacity=".85"/><rect x="60" y="57" width="40" height="5" rx="2.5" fill="#0A0B14" opacity=".55"/><rect x="60" y="66" width="26" height="5" rx="2.5" fill="#0A0B14" opacity=".4"/></svg>`,
-    people: `<svg width="132" height="96" viewBox="0 0 132 96" fill="none" aria-hidden="true"><defs><linearGradient id="eg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B6CFF"/><stop offset="1" stop-color="#22D3A6"/></linearGradient></defs>
+    people: `<svg width="132" height="96" viewBox="0 0 132 96" fill="none" aria-hidden="true"><defs><linearGradient id="eg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs>
       <circle cx="44" cy="38" r="14" fill="var(--surface-3)"/><rect x="22" y="58" width="44" height="22" rx="11" fill="var(--surface-2)" stroke="var(--border-strong)"/>
       <circle cx="88" cy="34" r="16" fill="url(#eg3)" opacity=".9"/><rect x="62" y="56" width="52" height="26" rx="13" fill="url(#eg3)" opacity=".55"/></svg>`,
   };
@@ -203,11 +197,11 @@ function pager(total, page, size, id = 'pg') {
 }
 
 /* ---------- theme ---------- */
-function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'dark'; }
+function currentTheme() { return document.documentElement.getAttribute('data-theme') || 'light'; }
 function toggleTheme() {
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', next);
-  try { localStorage.setItem('gloaro-theme', next); } catch { /* ignore */ }
+  try { localStorage.setItem('gbm-theme', next); } catch { /* ignore */ }
   const b = $('#themeBtn');
   if (b) { b.innerHTML = `<i data-lucide="${next === 'dark' ? 'sun' : 'moon'}"></i>`; b.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`); icons(); }
   window.dispatchEvent(new Event('themechange'));
@@ -239,24 +233,24 @@ function ensureShell() {
   $('#app').innerHTML = `
   <div class="app-shell">
     <aside class="sidebar" aria-label="Main navigation">
-      <a href="#/dashboard" class="flex items-center gap-2.5 px-2 mb-3 h-10" aria-label="Gloaro home">${logoMark(34)}<span class="hide-collapsed">${wordmark('text-xl')}</span></a>
+      <a href="#/dashboard" class="flex items-center gap-2.5 px-1.5 mb-3 h-11 lg:justify-start justify-center" aria-label="GLOARO BULK MSG home">${logoMark(36)}<span class="hide-collapsed">${wordmark('', true)}</span></a>
       <nav class="flex-1 overflow-y-auto scroll-thin -mx-1 px-1">
         ${NAV.map((n) => n.group ? `<div class="nav-group">${n.group}</div>` :
           `<a href="${n.href}" class="nav-item" data-nav="${n.key}" title="${n.label}"><i data-lucide="${n.icon}"></i><span class="hide-collapsed">${n.label}</span></a>`).join('')}
-        <a href="#/campaigns/new" class="btn btn-primary w-full mt-5 hide-collapsed"><i data-lucide="send"></i>New campaign</a>
-        <a href="#/campaigns/new" class="nav-item mt-4 lg:hidden" title="New campaign" aria-label="New campaign" style="background:var(--grad);color:var(--on-grad)"><i data-lucide="send"></i></a>
+        <a href="#/campaigns/new" class="btn btn-white w-full mt-5 hide-collapsed"><i data-lucide="send"></i>New campaign</a>
+        <a href="#/campaigns/new" class="nav-item nav-cta mt-4 lg:hidden" title="New campaign" aria-label="New campaign"><i data-lucide="send"></i></a>
       </nav>
       <div class="pt-3 mt-3 border-t divider flex items-center gap-2.5">
-        <div class="hide-collapsed flex items-center gap-2.5 min-w-0 flex-1 px-1">
+        <div class="hide-collapsed side-user flex items-center gap-2.5 min-w-0 flex-1 px-1">
           ${avatar(state.user?.name || 'Admin', 'admin', 32)}
-          <div class="min-w-0"><div class="text-sm font-medium truncate">${esc(state.user?.name || 'Admin')}</div><div class="text-xs faint truncate">${esc(state.user?.email || '')}</div></div>
+          <div class="min-w-0"><div class="text-sm font-medium truncate">${esc(state.user?.name || 'Admin')}</div><div class="text-xs sub truncate">${esc(state.user?.email || '')}</div></div>
         </div>
         <button class="icon-btn mx-auto" id="logoutBtn" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button>
       </div>
     </aside>
     <div class="main">
       <header class="topbar">
-        <h1 id="pageTitle" class="text-lg font-semibold truncate min-w-0">Dashboard</h1>
+        <div class="flex items-center gap-2 min-w-0"><span class="brand-word text-xs faint hidden md:inline">${BRAND}</span><i data-lucide="chevron-right" class="faint hidden md:inline-block" style="width:14px;height:14px;flex-shrink:0"></i><h1 id="pageTitle" class="text-lg font-semibold truncate min-w-0">Dashboard</h1></div>
         <div class="flex-1"></div>
         <button id="paletteBtn" class="btn btn-ghost btn-sm hidden md:inline-flex" style="min-width:220px;justify-content:flex-start" aria-label="Open command palette">
           <i data-lucide="search"></i><span class="faint">Search or jump to…</span><span class="ml-auto kbd">${isMac ? '⌘' : 'Ctrl'} K</span>
@@ -305,7 +299,7 @@ async function router() {
   const params = hash.match(r.re)?.slice(1) || [];
   $$('.nav-item').forEach((a) => a.classList.toggle('active', a.dataset.nav === r.key));
   $('#pageTitle').textContent = typeof r.title === 'function' ? r.title(params) : r.title;
-  document.title = `${$('#pageTitle').textContent} · Gloaro`;
+  document.title = `${$('#pageTitle').textContent} · ${BRAND}`;
   const host = $('#page');
   host.innerHTML = '';
   const el = document.createElement('div');

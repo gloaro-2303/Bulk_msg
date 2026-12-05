@@ -75,10 +75,10 @@ route(/^#\/contacts$/, 'contacts', 'Contacts', async (el) => {
       }
       const allSel = r.rows.every((c) => st.sel.has(c.id));
       $('#ctable').innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr>
-        <th style="width:40px"><input type="checkbox" id="selAll" ${allSel ? 'checked' : ''} aria-label="Select all on page" class="accent-violet-500 w-4 h-4"/></th>
+        <th style="width:40px"><input type="checkbox" id="selAll" ${allSel ? 'checked' : ''} aria-label="Select all on page" class="accent-blue-600 w-4 h-4"/></th>
         <th>Name</th><th>Phone</th><th>Tags</th><th>Lists</th><th>Status</th><th>Added</th><th class="text-right">Actions</th></tr></thead><tbody>
         ${r.rows.map((c) => `<tr>
-          <td><input type="checkbox" data-sel="${c.id}" ${st.sel.has(c.id) ? 'checked' : ''} aria-label="Select ${esc(c.name)}" class="accent-violet-500 w-4 h-4"/></td>
+          <td><input type="checkbox" data-sel="${c.id}" ${st.sel.has(c.id) ? 'checked' : ''} aria-label="Select ${esc(c.name)}" class="accent-blue-600 w-4 h-4"/></td>
           <td><div class="flex items-center gap-2.5">${avatar(c.name || c.phone, c.phone, 30)}<span class="font-medium">${esc(c.name || '—')}</span></div></td>
           <td class="tnum muted whitespace-nowrap">${fmtPhone(c.phone)}</td>
           <td><div class="flex flex-wrap gap-1">${(c.tags || '').split(/[,;]/).filter(Boolean).slice(0, 3).map((t) => `<span class="tag">${esc(t.trim())}</span>`).join('') || '<span class="faint">—</span>'}</div></td>
@@ -122,7 +122,7 @@ route(/^#\/contacts$/, 'contacts', 'Contacts', async (el) => {
   function stageDrop() {
     $('#upStage').innerHTML = `<label class="dropzone block" tabindex="0" id="dz" role="button" aria-label="Choose a CSV or Excel file to upload">
         <input type="file" accept=".csv,.xlsx,.xls,.txt" class="sr-only" id="file"/>
-        <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center" style="background:var(--grad);color:var(--on-grad);box-shadow:0 12px 30px -10px rgba(124,92,255,.8)"><i data-lucide="cloud-upload"></i></div>
+        <div class="w-14 h-14 rounded-2xl mx-auto flex items-center justify-center" style="background:var(--grad);color:var(--on-grad);box-shadow:0 12px 30px -10px var(--glow)"><i data-lucide="cloud-upload"></i></div>
         <div class="font-semibold mt-4">Drag & drop your file here</div>
         <div class="text-sm muted mt-1">or <span class="grad-text font-semibold">browse your computer</span> · max 10 MB</div>
         <div class="flex justify-center gap-2 mt-4"><span class="tag"><i data-lucide="file-spreadsheet" style="width:12px;height:12px;margin-right:4px"></i>.csv</span><span class="tag"><i data-lucide="file-spreadsheet" style="width:12px;height:12px;margin-right:4px"></i>.xlsx</span></div>
@@ -137,7 +137,7 @@ route(/^#\/contacts$/, 'contacts', 'Contacts', async (el) => {
   }
   async function previewFile(file) {
     if (!/\.(csv|xlsx|xls|txt)$/i.test(file.name)) return toast('Please choose a .csv or .xlsx file', 'error');
-    $('#upStage').innerHTML = `<div class="flex items-center gap-3 p-4 rounded-xl" style="background:var(--surface-2)"><i data-lucide="loader-circle" class="animate-spin" style="color:var(--violet)"></i><span class="text-sm">Analysing <b>${esc(file.name)}</b>…</span></div>
+    $('#upStage').innerHTML = `<div class="flex items-center gap-3 p-4 rounded-xl" style="background:var(--surface-2)"><i data-lucide="loader-circle" class="animate-spin" style="color:var(--brand)"></i><span class="text-sm">Analysing <b>${esc(file.name)}</b>…</span></div>
       <div class="flex gap-3 mt-4">${[1, 2, 3].map(() => '<div class="skel flex-1" style="height:76px"></div>').join('')}</div>`;
     icons();
     const fd = new FormData(); fd.append('file', file);
@@ -413,7 +413,7 @@ route(/^#\/settings$/, 'settings', 'Settings', async (el) => {
       <h3 class="font-semibold">Webhook</h3><p class="text-sm muted mt-0.5">Paste these into Meta → WhatsApp → Configuration → Webhook, then subscribe to the <b>messages</b> field.</p>
       <div class="grid md:grid-cols-2 gap-4 mt-4">
         <div><label class="label" for="wu">Callback URL</label><div class="flex gap-2"><input class="input tnum" id="wu" readonly value="${esc(webhook)}"/><button class="btn btn-ghost" data-copy="${esc(webhook)}" aria-label="Copy callback URL"><i data-lucide="copy"></i></button></div>
-          ${/localhost|127\.0\.0\.1/.test(location.host) ? '<p class="text-xs mt-1.5" style="color:var(--c-pending,#F59E0B)">Localhost is not reachable by Meta — expose it with <code>ngrok http 3000</code> and use the https URL.</p>' : ''}</div>
+          ${/localhost|127\.0\.0\.1/.test(location.host) ? '<p class="text-xs mt-1.5" style="color:var(--muted)">Localhost is not reachable by Meta — expose it with <code>ngrok http 3000</code> and use the https URL.</p>' : ''}</div>
         <div><label class="label" for="vt">Verify token</label><div class="flex gap-2"><input class="input" id="vt" readonly value="${esc(s.verify_token)}"/><button class="btn btn-ghost" data-copy="${esc(s.verify_token)}" aria-label="Copy verify token"><i data-lucide="copy"></i></button></div></div>
       </div>
     </section></div>`;

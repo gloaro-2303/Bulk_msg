@@ -20,7 +20,7 @@ Invalid Row,12345,
 
 router.get('/sample.csv', (req, res) => {
   res.setHeader('Content-Type', 'text/csv');
-  res.setHeader('Content-Disposition', 'attachment; filename="gloaro-contacts-sample.csv"');
+  res.setHeader('Content-Disposition', 'attachment; filename="gloaro-bulk-msg-contacts-sample.csv"');
   res.send(SAMPLE);
 });
 

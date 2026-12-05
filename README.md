@@ -1,4 +1,6 @@
-# Gloaro — One click. Every customer.
+<p align="center"><img src="public/logo.png" width="120" alt="GLOARO BULK MSG logo"></p>
+
+# GLOARO BULK MSG — One click. Every customer.
 
 Bulk messaging admin panel for **WhatsApp (Meta Cloud API)**, with an SMS channel planned for Phase 2.
 It runs as a single Node.js process with a SQLite file and needs no build step.
@@ -14,7 +16,7 @@ cp .env.example .env          # optional — sensible defaults are built in
 npm install && npm run seed && npm start
 ```
 
-Open **http://localhost:3000** and sign in with `admin@demo.com` / `admin123` (prefilled).
+Open **http://localhost:3000** and sign in with the admin account from `.env` (defaults: `admin@demo.com` / `admin123`).
 
 > The server also auto-seeds on first boot if the database is empty, so `npm install && npm start` works too.
 > The UI loads Tailwind, Lucide, Chart.js, Google Fonts and canvas-confetti from CDNs, so the browser needs internet access.
@@ -87,7 +89,8 @@ src/
     meta.js              Graph API helpers (templates sync, test connection)
     phone.js             E.164 normalisation (adds DEFAULT_COUNTRY_CODE to 10-digit numbers)
 public/
-  index.html             design system (Aurora glow theme, light/dark)
+  index.html             design system (blue & white theme; light default, dark toggle)
+  logo.png, logo-tile.png, favicon.png, favicon.ico   brand assets
   js/core.js             API, router, shell, toasts, modals, command palette
   js/pages-main.js       login, dashboard, campaigns, live view, wizard
   js/pages-more.js       contacts, templates, inbox, auto-replies, settings
@@ -95,7 +98,7 @@ public/
 
 ## 5-minute demo script
 
-1. **Login (20 s).** Point out the split-screen brand panel with rotating value props. Credentials are prefilled; click **Sign in**.
+1. **Login (20 s).** Point out the split-screen brand panel with the GLOARO BULK MSG logo and rotating value props. Enter the admin credentials and click **Sign in**.
 2. **Dashboard (45 s).** The stat cards count up, with sparklines. Walk through the **delivery funnel** (Sent → Delivered → Read → Replied) and the 7-day chart. Note the **MOCK MODE** badge: everything works with zero credentials.
 3. **Contacts (60 s).** Click **Sample CSV** to download a file, then **Upload contacts** and drag it into the drop zone. Watch the **Valid / Duplicates / Invalid** chips count up, then show the normalised preview (`98400 12345` → `+919840012345`). Import into a new list.
 4. **Templates (20 s).** Show the `{{1}}` variable highlighting, and mention **Sync from Meta** for direct mode.

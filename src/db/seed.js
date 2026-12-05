@@ -1,4 +1,4 @@
-// npm run seed — resets the database with realistic Gloaro demo data.
+// npm run seed — resets the database with realistic GLOARO BULK MSG demo data.
 const bcrypt = require('bcryptjs');
 const config = require('../config');
 const db = require('./index');
@@ -27,7 +27,7 @@ const STATUS_ERRORS = [
 
 function runSeed() {
 s = 20251204;
-console.log('Seeding Gloaro demo data…');
+console.log('Seeding GLOARO BULK MSG demo data…');
 
 db.transaction(() => {
   for (const t of ['inbound_messages', 'messages', 'campaigns', 'contact_list_members', 'contact_lists', 'contacts', 'templates', 'auto_replies', 'users', 'settings']) {
@@ -67,14 +67,14 @@ db.transaction(() => {
   const insT = db.prepare(`INSERT INTO templates(name, language, category, body, header, footer, variables_count, status, source, created_at)
     VALUES (?,?,?,?,?,?,?,?,?,?)`);
   const festival = insT.run('festival_offer', 'en', 'MARKETING',
-    'Hi {{1}}, celebrate the festive season with us! Enjoy {{2}} off on all products at Gloaro Demo Store. Use code {{3}} at checkout — valid till 31 Dec.',
+    'Hi {{1}}, celebrate the festive season with us! Enjoy {{2}} off on all products at GLOARO BULK MSG Demo Store. Use code {{3}} at checkout — valid till 31 Dec.',
     'Festive Offer is here!', 'Reply STOP to unsubscribe', 3, 'APPROVED', 'manual', nowSql(at(28))).lastInsertRowid;
   insT.run('order_update', 'en', 'UTILITY',
-    'Hi {{1}}, your order {{2}} has been shipped and will reach you by {{3}}. Thank you for shopping with Gloaro Demo Store!',
+    'Hi {{1}}, your order {{2}} has been shipped and will reach you by {{3}}. Thank you for shopping with GLOARO BULK MSG Demo Store!',
     'Order shipped', null, 3, 'APPROVED', 'manual', nowSql(at(27)));
   const appt = insT.run('appointment_reminder', 'en', 'UTILITY',
     'Hello {{1}}, this is a reminder for your showroom appointment on {{2}} at our T. Nagar branch. Reply YES to confirm or call us to reschedule.',
-    null, 'Gloaro Demo Store, Chennai', 2, 'APPROVED', 'manual', nowSql(at(26))).lastInsertRowid;
+    null, 'GLOARO BULK MSG Demo Store, Chennai', 2, 'APPROVED', 'manual', nowSql(at(26))).lastInsertRowid;
 
   // campaigns with realistic stats
   const insCamp = db.prepare(`INSERT INTO campaigns(name, channel, template_id, list_id, variables, status, started_at, completed_at, total,
@@ -148,7 +148,7 @@ db.transaction(() => {
 
   // settings
   const insS = db.prepare('INSERT INTO settings(key, value) VALUES (?,?)');
-  insS.run('business_name', 'Gloaro Demo Store');
+  insS.run('business_name', 'GLOARO BULK MSG Demo Store');
   insS.run('cost_per_message', '0.78');
   insS.run('currency', 'INR');
 })();
